@@ -69,7 +69,14 @@
 
   /* Seznam sad */
   #view-sets { min-height: 100%; display: flex; flex-direction: column; }
-  .head h1 { font: 600 1.875rem/1.1 var(--font-display); letter-spacing: -0.02em; margin: 8px 0 0; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .head h1 { font: 600 1.875rem/1.1 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+  .lang { display: flex; flex: none; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .lang button {
+    appearance: none; border: 0; background: none; min-width: 40px; min-height: 32px; padding: 0 10px;
+    border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
   .head p { margin: 8px 0 0; color: var(--muted); }
   .sets { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
   .set { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
@@ -89,6 +96,19 @@
   .msg code { font-size: .85em; }
   .note { margin: auto 0 0; padding-top: 32px; color: var(--muted); font-size: .8rem; }
 
+  .linkbtn { appearance: none; border: 0; background: none; padding: 10px 0 0; margin: 20px 0 0; font-size: .85rem; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left; align-self: flex-start; }
+  .modal { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .45); padding: 16px max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .sheet { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
+  .sheet h2 { margin: 0; font: 600 1.1rem/1.25 var(--font-display); }
+  .sheet .prev { margin: 0; color: var(--muted); font-size: .9rem; max-height: 4.5em; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; }
+  .sheet button { appearance: none; border: 0; border-radius: 14px; min-height: 48px; font-weight: 600; font-size: 1rem; cursor: pointer; background: var(--line); color: var(--ink); }
+  .sheet button.danger { background: var(--bad-bg); color: var(--bad); }
+  #view-hidden { min-height: 100%; }
+  .hset { margin: 24px 0 8px; font: 600 1rem/1.25 var(--font-display); }
+  .hlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .hitem { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .hitem .t { flex: 1; min-width: 0; max-height: 4.8em; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; font-size: .9rem; }
+  .hitem button { appearance: none; border: 0; background: var(--accent-soft); color: var(--ink); border-radius: 10px; min-height: 36px; padding: 0 12px; font-weight: 600; font-size: .8rem; cursor: pointer; flex: none; }
   .bar { display: flex; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .bar i { display: block; height: 100%; transition: width .3s ease; }
   .bar .m { background: var(--accent); }
@@ -96,7 +116,9 @@
 
   /* Studium */
   #view-study { height: 100%; display: flex; flex-direction: column; gap: 14px; }
-  .top { display: flex; align-items: center; gap: 4px; margin-left: -10px; }
+  .top { display: flex; align-items: center; gap: 4px; margin-inline: -10px; }
+  .more { appearance: none; border: 0; background: none; width: 44px; height: 44px; flex: none; margin-left: auto; display: grid; place-items: center; border-radius: 12px; cursor: pointer; color: var(--ink); }
+  .more:active { background: var(--line); }
   .nav-back {
     appearance: none; border: 0; background: none; width: 44px; height: 44px; flex: none;
     display: grid; place-items: center; border-radius: 12px; cursor: pointer; color: var(--ink);
@@ -162,22 +184,45 @@
   <section id="view-sets" class="view">
     <div class="wrap" style="flex:1;display:flex;flex-direction:column">
       <header class="head">
-        <h1>Plani flashcards</h1>
-        <p>Vyber sadu k procvičení.</p>
+        <div class="head-row">
+          <h1 data-t="title">Plani flashcards</h1>
+          <div class="lang" role="group" aria-label="Jazyk / Jazyk">
+            <button type="button" data-lang="cs" aria-pressed="true">CZ</button>
+            <button type="button" data-lang="sk" aria-pressed="false">SK</button>
+          </div>
+        </div>
+        <p data-t="subtitle">Vyber sadu k procvičení.</p>
       </header>
       <p class="warn" id="warn" hidden></p>
       <ul class="sets" id="set-list"><li class="msg">Načítám sady…</li></ul>
-      <p class="note">Postup se ukládá jen v tomto zařízení.</p>
+      <button class="linkbtn" id="open-hidden" type="button" hidden></button>
+      <p class="note" data-t="note">Postup se ukládá jen v tomto prohlížeči, zvlášť pro každý jazyk.</p>
+    </div>
+  </section>
+
+  <section id="view-hidden" class="view" hidden>
+    <div class="wrap">
+      <div class="top">
+        <button class="nav-back" id="hback" type="button" aria-label="Zpět na sady" data-t-aria="back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="study-title" data-t="hiddenTitle">Skryté kartičky</div>
+        <button class="reset" id="restore-all" type="button" style="margin-left:auto;margin-right:10px"></button>
+      </div>
+      <div id="hidden-list"></div>
     </div>
   </section>
 
   <section id="view-study" class="view" hidden>
     <div class="wrap">
       <div class="top">
-        <button class="nav-back" id="back" type="button" aria-label="Zpět na sady">
+        <button class="nav-back" id="back" type="button" aria-label="Zpět na sady" data-t-aria="back">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <div class="study-title" id="study-title"></div>
+        <button class="more" id="more" type="button" aria-haspopup="dialog" aria-label="Další možnosti" data-t-aria="more">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+        </button>
       </div>
       <div class="bar" id="study-bar"><i class="m"></i><i class="l"></i></div>
       <div class="prog-text"><span id="prog-main"></span><span id="prog-side"></span></div>
@@ -199,19 +244,28 @@
     </div>
 
     <div class="actions" id="actions">
-      <div class="hint">Klepnutím kartu otoč</div>
+      <div class="hint" data-t="hint">Klepnutím kartu otoč</div>
       <div class="btns">
         <button class="ans bad" id="btn-bad" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          Špatně
+          <span data-t="bad">Špatně</span>
         </button>
         <button class="ans good" id="btn-good" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          Správně
+          <span data-t="good">Správně</span>
         </button>
       </div>
     </div>
   </section>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title" data-t="modalTitle">Kartička</h2>
+    <p class="prev" id="modal-prev"></p>
+    <button type="button" class="danger" id="modal-hide" data-t="hide">Skrýt kartičku</button>
+    <button type="button" id="modal-cancel" data-t="cancel">Zrušit</button>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
@@ -221,7 +275,52 @@
 (function () {
   'use strict';
 
-  var STORE_KEY = 'kartickyProgress.v1';
+  // Jazyky: každý má vlastní soubor s kartičkami a vlastní uložený postup (česká verze zůstává pod původním klíčem).
+  var LANGS = {
+    cs: { file: 'cards.json', key: 'kartickyProgress.v1', hkey: 'kartickyHidden.v1', inline: 'cards-inline' },
+    sk: { file: 'cards-sk.json', key: 'kartickyProgress.v1.sk', hkey: 'kartickyHidden.v1.sk', inline: 'cards-inline-sk' }
+  };
+  var UI = {
+    cs: {
+      title: 'Plani flashcards', subtitle: 'Vyber sadu k procvičení.', loading: 'Načítám sady…',
+      note: 'Postup se ukládá jen v tomto prohlížeči, zvlášť pro každý jazyk.',
+      hint: 'Klepnutím kartu otoč', bad: 'Špatně', good: 'Správně', back: 'Zpět na sady',
+      card1: 'kartička', card24: 'kartičky', card5: 'kartiček',
+      masteredOf: '{m} / {n} zvládnuto', reset: 'Vynulovat postup', resetSure: 'Opravdu vynulovat?',
+      noSets: 'V <code>{f}</code> nejsou žádné sady s kartičkami.', loadFail: 'Sady se nepodařilo načíst: ',
+      allDone: 'Vše zvládnuto', masteredN: '{m} z {n} zvládnuto', learning: 'rozpracováno {l}',
+      flipFront: '{label}: {text}. Klepnutím otočíš kartu.', flipBack: '{label}: {text}. Klepnutím otočíš zpět.',
+      more: 'Další možnosti', modalTitle: 'Kartička', hide: 'Skrýt kartičku', cancel: 'Zrušit',
+      hiddenLink: 'Skryté kartičky ({n})', hiddenTitle: 'Skryté kartičky', restore: 'Obnovit', restoreAll: 'Obnovit vše', noneVisible: 'Všechny kartičky jsou skryté',
+      untitled: 'Bez názvu', question: 'Otázka', answerLabel: 'Odpověď', timeout: 'časový limit vypršel',
+      fallback: 'Soubor {f} se nepodařilo načíst ({e}). Zobrazuji vložená testovací data.'
+    },
+    sk: {
+      title: 'Plani flashcards', subtitle: 'Vyber sadu na precvičovanie.', loading: 'Načítavam sady…',
+      note: 'Postup sa ukladá len v tomto prehliadači, zvlášť pre každý jazyk.',
+      hint: 'Klepnutím kartu otoč', bad: 'Zle', good: 'Správne', back: 'Späť na sady',
+      card1: 'kartička', card24: 'kartičky', card5: 'kartičiek',
+      masteredOf: '{m} / {n} zvládnuté', reset: 'Vynulovať postup', resetSure: 'Naozaj vynulovať?',
+      noSets: 'V <code>{f}</code> nie sú žiadne sady s kartičkami.', loadFail: 'Sady sa nepodarilo načítať: ',
+      allDone: 'Všetko zvládnuté', masteredN: '{m} z {n} zvládnuté', learning: 'rozpracované {l}',
+      flipFront: '{label}: {text}. Klepnutím otočíš kartu.', flipBack: '{label}: {text}. Klepnutím otočíš späť.',
+      more: 'Ďalšie možnosti', modalTitle: 'Kartička', hide: 'Skryť kartičku', cancel: 'Zrušiť',
+      hiddenLink: 'Skryté kartičky ({n})', hiddenTitle: 'Skryté kartičky', restore: 'Obnoviť', restoreAll: 'Obnoviť všetko', noneVisible: 'Všetky kartičky sú skryté',
+      untitled: 'Bez názvu', question: 'Otázka', answerLabel: 'Odpoveď', timeout: 'časový limit vypršal',
+      fallback: 'Súbor {f} sa nepodarilo načítať ({e}). Zobrazujem vložené testovacie dáta.'
+    }
+  };
+  var LANG_KEY = 'kartickyLang';
+  var lang = 'cs';
+  try { var savedLang = localStorage.getItem(LANG_KEY); if (savedLang && LANGS[savedLang]) lang = savedLang; } catch (e) { /* zůstane čeština */ }
+  function T(key, vars) {
+    var s = UI[lang][key] != null ? UI[lang][key] : UI.cs[key];
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+
+  // Parametry výběru kartiček: váha podle úrovně (0 nová, 1 špatně, 2-3 učí se, 4-5 zvládnutá)
+
   // Váha výběru podle úrovně karty: 0 nová, 1 špatně / slabá, 2-3 učí se, 4-5 zvládnutá.
   var BASE = [5, 10, 6, 3, 1.5, 0.4];
   var MASTERED = 4;
@@ -234,24 +333,39 @@
     card: $('#card'), faceFront: $('#face-front'), faceBack: $('#face-back'),
     labelFront: $('#label-front'), labelBack: $('#label-back'),
     textFront: $('#text-front'), textBack: $('#text-back'),
+    hid: $('#view-hidden'), hlist: $('#hidden-list'), hback: $('#hback'), restoreAll: $('#restore-all'), more: $('#more'), modal: $('#modal'), modalPrev: $('#modal-prev'), openHidden: $('#open-hidden'),
     actions: $('#actions'), bad: $('#btn-bad'), good: $('#btn-good'), warn: $('#warn')
   };
 
   var memoryStore = {};
   function readStore() {
     try {
-      var raw = localStorage.getItem(STORE_KEY);
+      var raw = localStorage.getItem(LANGS[lang].key);
       var obj = raw ? JSON.parse(raw) : {};
       return obj && typeof obj === 'object' ? obj : {};
     } catch (e) { return memoryStore; }
   }
   function writeStore() {
     memoryStore = progress;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { /* bez uložení se postup drží jen v paměti */ }
+    try { localStorage.setItem(LANGS[lang].key, JSON.stringify(progress)); } catch (e) { /* bez uložení se postup drží jen v paměti */ }
   }
+
+  var hiddenMap = {};
+  function readHidden() {
+    try {
+      var obj = JSON.parse(localStorage.getItem(LANGS[lang].hkey) || '{}');
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (e) { return hiddenMap; }
+  }
+  function writeHidden() {
+    try { localStorage.setItem(LANGS[lang].hkey, JSON.stringify(hidden)); } catch (e) { /* skryté se drží jen v paměti */ }
+  }
+  function isHidden(setId, cardId) { return !!(hidden[setId] && hidden[setId][cardId]); }
+  function visible(set) { return set.cards.filter(function (c) { return !isHidden(set.id, c.id); }); }
 
   var data = null;
   var progress = readStore();
+  var hidden = readHidden();
   var session = null;
   var armed = null, armTimer = 0;
 
@@ -260,7 +374,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function plural(n) { return n === 1 ? 'kartička' : (n >= 2 && n <= 4 ? 'kartičky' : 'kartiček'); }
+  function plural(n) { return n === 1 ? T('card1') : (n >= 2 && n <= 4 ? T('card24') : T('card5')); }
 
   function stateOf(setId, cardId) {
     var b = progress[setId] && progress[setId][cardId];
@@ -268,11 +382,11 @@
   }
   function stats(set) {
     var m = 0, l = 0;
-    set.cards.forEach(function (c) {
+    visible(set).forEach(function (c) {
       var b = stateOf(set.id, c.id).box;
       if (b >= MASTERED) m++; else if (b > 0) l++;
     });
-    return { m: m, l: l, n: set.cards.length };
+    return { m: m, l: l, n: m + l + visible(set).filter(function (c) { return !stateOf(set.id, c.id).box; }).length };
   }
 
   /* Načtení dat */
@@ -285,10 +399,10 @@
       });
       return {
         id: String(s.id != null ? s.id : 'sada-' + si),
-        title: String(s.title || 'Bez názvu'),
+        title: String(s.title || T('untitled')),
         description: s.description ? String(s.description) : '',
-        frontLabel: s.frontLabel ? String(s.frontLabel) : 'Otázka',
-        backLabel: s.backLabel ? String(s.backLabel) : 'Odpověď',
+        frontLabel: s.frontLabel ? String(s.frontLabel) : T('question'),
+        backLabel: s.backLabel ? String(s.backLabel) : T('answerLabel'),
         cards: cards
       };
     }).filter(function (s) { return s.cards.length; });
@@ -298,21 +412,31 @@
   /* Seznam sad */
   function setHtml(set) {
     var s = stats(set);
-    var pm = s.m / s.n * 100, pl = s.l / s.n * 100;
+    var pm = s.n ? s.m / s.n * 100 : 0, pl = s.n ? s.l / s.n * 100 : 0;
     var foot = (s.m + s.l > 0)
       ? '<div class="set-foot"><button class="reset' + (armed === set.id ? ' armed' : '') + '" type="button" data-id="' + esc(set.id) + '">' +
-        (armed === set.id ? 'Opravdu vynulovat?' : 'Vynulovat postup') + '</button></div>'
+        (armed === set.id ? T('resetSure') : T('reset')) + '</button></div>'
       : '';
     return '<li class="set"><button class="set-main" type="button" data-id="' + esc(set.id) + '">' +
       '<span class="set-title">' + esc(set.title) + '</span>' +
       (set.description ? '<span class="set-desc">' + esc(set.description) + '</span>' : '') +
-      '<span class="set-meta"><span>' + s.n + ' ' + plural(s.n) + '</span><span>' + s.m + ' / ' + s.n + ' zvládnuto</span></span>' +
+      '<span class="set-meta"><span>' + (s.n ? s.n + ' ' + plural(s.n) : esc(T('noneVisible'))) + '</span><span>' + T('masteredOf', { m: s.m, n: s.n }) + '</span></span>' +
       '<span class="bar"><i class="m" style="width:' + pm + '%"></i><i class="l" style="width:' + pl + '%"></i></span>' +
       '</button>' + foot + '</li>';
   }
+  function hiddenItems() {
+    var out = [];
+    data.sets.forEach(function (set) {
+      set.cards.forEach(function (c) { if (isHidden(set.id, c.id)) out.push({ set: set, card: c }); });
+    });
+    return out;
+  }
   function renderList() {
+    var hn = data.sets.length ? hiddenItems().length : 0;
+    el.openHidden.hidden = !hn;
+    if (hn) el.openHidden.textContent = T('hiddenLink', { n: hn });
     if (!data.sets.length) {
-      el.list.innerHTML = '<li class="msg">V <code>cards.json</code> nejsou žádné sady s kartičkami.</li>';
+      el.list.innerHTML = '<li class="msg">' + T('noSets', { f: LANGS[lang].file }) + '</li>';
       return;
     }
     el.list.innerHTML = data.sets.map(setHtml).join('');
@@ -338,7 +462,7 @@
       return;
     }
     var m = e.target.closest('.set-main');
-    if (m) location.hash = 'sada-' + m.getAttribute('data-id');
+    if (m && !m.disabled) location.hash = 'sada-' + m.getAttribute('data-id');
   });
 
   /* Výběr další kartičky */
@@ -347,7 +471,7 @@
     return BASE[st.box] * (1 + Math.min(hours / 12, 2));
   }
   function nextCard() {
-    var s = session, cards = s.set.cards;
+    var s = session, cards = visible(s.set);
     s.picks++;
     var lastId = s.recent.slice(0, 1);
     var avoid = cards.length > 3 ? s.recent : lastId;
@@ -404,7 +528,7 @@
     renderMath(el.textBack);
     el.faceFront.setAttribute('aria-hidden', 'false');
     el.faceBack.setAttribute('aria-hidden', 'true');
-    el.card.setAttribute('aria-label', set.frontLabel + ': ' + c.front + '. Klepnutím otočíš kartu.');
+    el.card.setAttribute('aria-label', T('flipFront', { label: set.frontLabel, text: c.front }));
     el.actions.classList.remove('ready');
     void inner.offsetWidth;
     inner.style.transition = '';
@@ -422,8 +546,8 @@
     el.faceBack.setAttribute('aria-hidden', flipped ? 'false' : 'true');
     var c = session.card, set = session.set;
     el.card.setAttribute('aria-label', flipped
-      ? set.backLabel + ': ' + c.back + '. Klepnutím otočíš zpět.'
-      : set.frontLabel + ': ' + c.front + '. Klepnutím otočíš kartu.');
+      ? T('flipBack', { label: set.backLabel, text: c.back })
+      : T('flipFront', { label: set.frontLabel, text: c.front }));
     if (flipped && !session.revealed) {
       session.revealed = true;
       el.actions.classList.add('ready');
@@ -444,7 +568,7 @@
       st.bad++;
       st.box = 1;
       // Špatná kartička se vrátí nejdřív po několika dalších kartách.
-      session.cool[card.id] = session.picks + Math.min(4, set.cards.length - 1);
+      session.cool[card.id] = session.picks + Math.min(4, visible(set).length - 1);
     }
     bucket[card.id] = st;
     writeStore();
@@ -457,16 +581,17 @@
     bars[0].style.width = (s.m / s.n * 100) + '%';
     bars[1].style.width = (s.l / s.n * 100) + '%';
     if (s.m === s.n) {
-      el.progMain.innerHTML = '<span class="done">Vše zvládnuto</span>';
+      el.progMain.innerHTML = '<span class="done">' + esc(T('allDone')) + '</span>';
     } else {
-      el.progMain.textContent = s.m + ' z ' + s.n + ' zvládnuto';
+      el.progMain.textContent = T('masteredN', { m: s.m, n: s.n });
     }
-    el.progSide.textContent = s.l ? 'rozpracováno ' + s.l : '';
+    el.progSide.textContent = s.l ? T('learning', { l: s.l }) : '';
   }
 
   /* Zobrazení a směrování */
   function showList() {
     session = null;
+    el.hid.hidden = true;
     el.study.hidden = true;
     el.sets.hidden = false;
     renderList();
@@ -474,6 +599,7 @@
   function openSet(set) {
     session = { set: set, card: null, recent: [], cool: {}, picks: 0, revealed: false };
     el.sets.hidden = true;
+    el.hid.hidden = true;
     el.study.hidden = false;
     el.title.textContent = set.title;
     window.scrollTo(0, 0);
@@ -486,8 +612,82 @@
     for (var i = 0; i < data.sets.length; i++) {
       if ('sada-' + data.sets[i].id === h) { set = data.sets[i]; break; }
     }
-    if (set) openSet(set); else showList();
+    if (set && !visible(set).length) set = null;
+    closeModal();
+    if (set) openSet(set);
+    else if (h === 'skryte' && hiddenItems().length) showHidden();
+    else { if (h) { history.replaceState(null, '', location.pathname + location.search); } showList(); }
   }
+
+  /* Skryté kartičky */
+  function renderHidden() {
+    var items = hiddenItems(), html = '', cur = null;
+    items.forEach(function (it) {
+      if (it.set !== cur) {
+        if (cur) html += '</ul>';
+        cur = it.set;
+        html += '<h2 class="hset">' + esc(it.set.title) + '</h2><ul class="hlist">';
+      }
+      html += '<li class="hitem"><span class="t">' + esc(it.card.front) + '</span>' +
+        '<button type="button" data-set="' + esc(it.set.id) + '" data-card="' + esc(it.card.id) + '">' + esc(T('restore')) + '</button></li>';
+    });
+    if (cur) html += '</ul>';
+    el.hlist.innerHTML = html;
+    el.restoreAll.textContent = T('restoreAll');
+    renderMath(el.hlist);
+  }
+  function showHidden() {
+    session = null;
+    el.sets.hidden = true;
+    el.study.hidden = true;
+    el.hid.hidden = false;
+    renderHidden();
+    window.scrollTo(0, 0);
+  }
+  function afterRestore() {
+    writeHidden();
+    if (hiddenItems().length) renderHidden(); else location.hash = '';
+  }
+  el.hlist.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-set]');
+    if (!b) return;
+    var sid = b.getAttribute('data-set'), cid = b.getAttribute('data-card');
+    if (hidden[sid]) {
+      delete hidden[sid][cid];
+      if (!Object.keys(hidden[sid]).length) delete hidden[sid];
+    }
+    afterRestore();
+  });
+  el.restoreAll.addEventListener('click', function () { hidden = {}; afterRestore(); });
+  el.hback.addEventListener('click', function () { location.hash = ''; });
+  el.openHidden.addEventListener('click', function () { location.hash = 'skryte'; });
+
+  /* Modální okno u kartičky */
+  function openModal() {
+    if (!session || !session.card) return;
+    el.modalPrev.textContent = session.card.front;
+    renderMath(el.modalPrev);
+    el.modal.hidden = false;
+    document.getElementById('modal-hide').focus();
+  }
+  function closeModal() {
+    if (el.modal.hidden) return;
+    el.modal.hidden = true;
+    if (session) el.more.focus();
+  }
+  function hideCurrent() {
+    if (!session) return;
+    var set = session.set, c = session.card;
+    (hidden[set.id] || (hidden[set.id] = {}))[c.id] = 1;
+    writeHidden();
+    el.modal.hidden = true;
+    if (!visible(set).length) { location.hash = ''; return; }
+    nextCard();
+  }
+  el.more.addEventListener('click', openModal);
+  document.getElementById('modal-hide').addEventListener('click', hideCurrent);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
 
   el.back.addEventListener('click', function () { location.hash = ''; });
   el.card.addEventListener('click', flip);
@@ -497,6 +697,7 @@
   el.bad.addEventListener('click', function () { answer(false); });
   el.good.addEventListener('click', function () { answer(true); });
   document.addEventListener('keydown', function (e) {
+    if (!el.modal.hidden) { if (e.key === 'Escape') closeModal(); return; }
     if (!session || !session.revealed) return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); answer(false); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
@@ -504,34 +705,78 @@
   window.addEventListener('hashchange', route);
 
   function showError(msg) {
-    el.list.innerHTML = '<li class="msg">Sady se nepodařilo načíst: ' + esc(msg) + '</li>';
+    el.list.innerHTML = '<li class="msg">' + esc(T('loadFail')) + esc(msg) + '</li>';
   }
-  // Načte cards.json (max. 8 s). Volitelně lze do stránky vložit blok <script type="application/json" id="cards-inline"> jako zálohu.
+  // Načte soubor s kartičkami pro aktuální jazyk (max. 8 s). Volitelně lze do stránky vložit blok
+  // <script type="application/json" id="cards-inline"> (resp. id="cards-inline-sk") jako zálohu.
   function loadData() {
+    var cfg = LANGS[lang];
     return new Promise(function (resolve, reject) {
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () {
-        reject(new Error('časový limit vypršel'));
+        reject(new Error(T('timeout')));
         if (ctrl) ctrl.abort();
       }, 8000);
-      fetch('cards.json', { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+      fetch(cfg.file, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (json) { clearTimeout(timer); resolve({ json: json, note: '' }); })
         .catch(function (err) { clearTimeout(timer); reject(err); });
     }).catch(function (err) {
-      var tag = document.getElementById('cards-inline');
+      var tag = document.getElementById(cfg.inline);
       if (!tag) throw err;
       return {
         json: JSON.parse(tag.textContent),
-        note: 'Soubor cards.json se nepodařilo načíst (' + (err && err.message ? err.message : err) + '). Zobrazuji vložená testovací data.'
+        note: T('fallback', { f: cfg.file, e: err && err.message ? err.message : err })
       };
     });
   }
-  loadData().then(function (res) {
-    data = normalize(res.json);
-    if (res.note) { el.warn.textContent = res.note; el.warn.hidden = false; }
-    route();
-  }).catch(function (err) { showError(err && err.message ? err.message : String(err)); });
+
+  /* Jazyk rozhraní a přepínač */
+  var loadSeq = 0;
+  function applyUi() {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-t]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = T(nodes[i].getAttribute('data-t'));
+    var aria = document.querySelectorAll('[data-t-aria]');
+    for (var j = 0; j < aria.length; j++) aria[j].setAttribute('aria-label', T(aria[j].getAttribute('data-t-aria')));
+    var btns = document.querySelectorAll('.lang button');
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', btns[k].getAttribute('data-lang') === lang ? 'true' : 'false');
+  }
+  function load() {
+    var seq = ++loadSeq;
+    data = null;
+    el.warn.hidden = true;
+    el.list.innerHTML = '<li class="msg">' + esc(T('loading')) + '</li>';
+    loadData().then(function (res) {
+      if (seq !== loadSeq) return;
+      data = normalize(res.json);
+      if (res.note) { el.warn.textContent = res.note; el.warn.hidden = false; }
+      route();
+    }).catch(function (err) {
+      if (seq !== loadSeq) return;
+      showError(err && err.message ? err.message : String(err));
+    });
+  }
+  function setLang(next) {
+    if (!LANGS[next] || next === lang) return;
+    lang = next;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* jazyk se jen nezapamatuje */ }
+    clearTimeout(armTimer);
+    armed = null;
+    session = null;
+    progress = readStore();
+    hidden = readHidden();
+    el.modal.hidden = true;
+    applyUi();
+    if (location.hash) location.hash = '';
+    load();
+  }
+  document.querySelector('.lang').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (b) setLang(b.getAttribute('data-lang'));
+  });
+  applyUi();
+  load();
   window.addEventListener('error', function (e) { if (!data) showError(e.message); });
 })();
 </script>
