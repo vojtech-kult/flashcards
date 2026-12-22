@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plani flashcards</title>
+<title>Flashcards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -47,6 +47,35 @@
     color-scheme: dark;
   }
 
+  /* Barevné motivy předmětů: podbarvují pozadí, plochy, linky i karty.
+     Nový motiv: přidej trojici bloků (světlý a dva tmavé) a jeho název napiš do "theme" u předmětu. */
+  :root[data-accent="blue"] {
+    --bg: #e8edfc; --surface: #ffffff; --line: #cbd5f6; --muted: #55607a;
+    --accent: #2b4fd6; --accent-soft: #b9c5f2; --solid: #2b4fd6;
+  }
+  :root[data-accent="purple"] {
+    --bg: #f1e8fc; --surface: #ffffff; --line: #ddcaf5; --muted: #665578;
+    --accent: #7a35c9; --accent-soft: #d8c3f4; --solid: #7a35c9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-accent="blue"]:not([data-theme="light"]) {
+    --bg: #0d1330; --surface: #172049; --line: #2e3c7a; --muted: #a3acd0;
+    --accent: #8ea5ff; --accent-soft: #3a4a94; --solid: #3356d9;
+    }
+    :root[data-accent="purple"]:not([data-theme="light"]) {
+    --bg: #1b0d30; --surface: #2a1749; --line: #4b2f7a; --muted: #bba8d4;
+    --accent: #c29bff; --accent-soft: #5a3892; --solid: #7f3bcf;
+    }
+  }
+  :root[data-accent="blue"][data-theme="dark"] {
+    --bg: #0d1330; --surface: #172049; --line: #2e3c7a; --muted: #a3acd0;
+    --accent: #8ea5ff; --accent-soft: #3a4a94; --solid: #3356d9;
+  }
+  :root[data-accent="purple"][data-theme="dark"] {
+    --bg: #1b0d30; --surface: #2a1749; --line: #4b2f7a; --muted: #bba8d4;
+    --accent: #c29bff; --accent-soft: #5a3892; --solid: #7f3bcf;
+  }
+
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { height: 100%; }
@@ -68,7 +97,7 @@
   .num { font-variant-numeric: tabular-nums; }
 
   /* Seznam sad */
-  #view-sets { min-height: 100%; display: flex; flex-direction: column; }
+  #view-home, #view-sets { min-height: 100%; display: flex; flex-direction: column; }
   .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
   .head h1 { font: 600 1.875rem/1.1 var(--font-display); letter-spacing: -0.02em; margin: 0; }
   .lang { display: flex; flex: none; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
@@ -78,6 +107,8 @@
   }
   .lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
   .head p { margin: 8px 0 0; color: var(--muted); }
+  .head .top { margin-top: 0; }
+  .head .top h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sets { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
   .set { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
   .set-main {
@@ -85,6 +116,13 @@
     padding: 16px 16px 16px; display: grid; gap: 6px; cursor: pointer; border-radius: 16px;
   }
   .set-main:active { background: var(--bg); }
+  /* Výběr předmětu: celá dlaždice v barvě předmětu */
+  .set[data-accent="blue"] { --subject: #2b4fd6; }
+  .set[data-accent="purple"] { --subject: #7a35c9; }
+  .set[data-accent] { background: var(--subject); border-color: var(--subject); color: #fff; }
+  .set[data-accent] .set-desc { color: rgba(255, 255, 255, .88); }
+  .set[data-accent] .set-main:active { background: rgba(0, 0, 0, .15); }
+  .set[data-accent] .set-main:focus-visible { outline-color: var(--ink); }
   .set-title { font: 600 1.125rem/1.25 var(--font-display); letter-spacing: -0.01em; }
   .set-desc { color: var(--muted); font-size: .9rem; }
   .set-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
@@ -184,27 +222,52 @@
     .text { font-size: 1.75rem; }
     .actions { height: 52px; }
   }
+
+  /* Zvýraznění barvy předmětu */
+  #view-sets .head h1, .study-title, .hset, .nav-back, .more, #view-sets .set-title { color: var(--accent); }
+  #view-sets .set { border: 2px solid var(--accent-soft); border-left: 8px solid var(--solid); }
+  #view-sets .bar, #study-bar { height: 8px; border-radius: 4px; }
+  .face.front { border: 3px solid var(--solid); border-top-width: 14px; }
+  .face.front .label { color: var(--accent); }
+  .face.back { background: var(--solid); border-color: var(--solid); color: #fff; }
+  .face.back .label { color: rgba(255, 255, 255, .85); }
+  .hint { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
 
 <div id="app">
-  <section id="view-sets" class="view">
+  <section id="view-home" class="view">
     <div class="wrap" style="flex:1;display:flex;flex-direction:column">
       <header class="head">
         <div class="head-row">
-          <h1 data-t="title">Plani flashcards</h1>
+          <h1 data-t="title">Flashcards</h1>
           <div class="lang" role="group" aria-label="Jazyk / Jazyk">
             <button type="button" data-lang="cs" aria-pressed="true">CZ</button>
             <button type="button" data-lang="sk" aria-pressed="false">SK</button>
           </div>
+        </div>
+        <p data-t="chooseSubject">Vyber předmět.</p>
+      </header>
+      <ul class="sets" id="subject-list"></ul>
+      <p class="note" data-t="note">Postup se ukládá jen v tomto prohlížeči, zvlášť pro každý jazyk.</p>
+    </div>
+  </section>
+
+  <section id="view-sets" class="view" hidden>
+    <div class="wrap" style="flex:1;display:flex;flex-direction:column">
+      <header class="head">
+        <div class="top">
+          <button class="nav-back" id="sets-back" type="button" aria-label="Zpět na předměty" data-t-aria="backHome">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <h1 id="subject-title"></h1>
         </div>
         <p data-t="subtitle">Vyber sadu k procvičení.</p>
       </header>
       <p class="warn" id="warn" hidden></p>
       <ul class="sets" id="set-list"><li class="msg">Načítám sady…</li></ul>
       <button class="linkbtn" id="open-hidden" type="button" hidden></button>
-      <p class="note" data-t="note">Postup se ukládá jen v tomto prohlížeči, zvlášť pro každý jazyk.</p>
     </div>
   </section>
 
@@ -283,14 +346,46 @@
 (function () {
   'use strict';
 
-  // Jazyky: každý má vlastní soubor s kartičkami a vlastní uložený postup (česká verze zůstává pod původním klíčem).
+  // ================= NASTAVENÍ PŘEDMĚTŮ =================
+  // Každý předmět je jedna položka. Nový předmět přidáš zkopírováním bloku (včetně čárky) a změnou hodnot:
+  //   id          krátký název bez mezer a diakritiky (používá se v adrese stránky)
+  //   title       název předmětu v češtině a slovenštině
+  //   description krátký popis pod názvem
+  //   theme       barva předmětu: 'blue' (modrá) nebo 'purple' (fialová)
+  //   files       soubor s kartičkami pro češtinu a slovenštinu (relativně k index.html)
+  // ID sad (pole "id" v souborech) musí být jedinečná napříč všemi předměty, postup se ukládá podle nich.
+  var SUBJECTS = [
+    {
+      id: 'planimetrie',
+      theme: 'blue',
+      title: { cs: 'Planimetrie', sk: 'Planimetria' },
+      description: {
+        cs: 'Zobrazení, kolineace, podobnost a shodnost, kružnice, inverze, mnohoúhelníky',
+        sk: 'Zobrazenia, kolineácia, podobnosť a zhodnosť, kružnice, inverzia, mnohouholníky'
+      },
+      files: { cs: 'cards.json', sk: 'cards-sk.json' }
+    },
+    {
+      id: 'teorie-cisel',
+      theme: 'purple',
+      title: { cs: 'Teorie čísel', sk: 'Teória čísel' },
+      description: {
+        cs: 'Dělitelnost, kongruence, Eukleidův algoritmus, Fermat, Euler, RSA, kvadratické zbytky',
+        sk: 'Deliteľnosť, kongruencie, Euklidov algoritmus, Fermat, Euler, RSA, kvadratické zvyšky'
+      },
+      files: { cs: 'cards-tc.json', sk: 'cards-tc-sk.json' }
+    }
+  ];
+  // =======================================================
+
+  // Jazyky: každý má vlastní uložený postup (česká verze zůstává pod původním klíčem).
   var LANGS = {
-    cs: { file: 'cards.json', key: 'kartickyProgress.v1', hkey: 'kartickyHidden.v1', inline: 'cards-inline' },
-    sk: { file: 'cards-sk.json', key: 'kartickyProgress.v1.sk', hkey: 'kartickyHidden.v1.sk', inline: 'cards-inline-sk' }
+    cs: { key: 'kartickyProgress.v1', hkey: 'kartickyHidden.v1' },
+    sk: { key: 'kartickyProgress.v1.sk', hkey: 'kartickyHidden.v1.sk' }
   };
   var UI = {
     cs: {
-      title: 'Plani flashcards', subtitle: 'Vyber sadu k procvičení.', loading: 'Načítám sady…',
+      title: 'Flashcards', subtitle: 'Vyber sadu k procvičení.', chooseSubject: 'Vyber předmět.', backHome: 'Zpět na předměty', noFile: 'pro tento jazyk není nastaven soubor', loading: 'Načítám sady…',
       note: 'Postup se ukládá jen v tomto prohlížeči, zvlášť pro každý jazyk.',
       hint: 'Klepnutím kartu otoč', bad: 'Špatně', good: 'Správně', back: 'Zpět na sady',
       card1: 'kartička', card24: 'kartičky', card5: 'kartiček',
@@ -304,7 +399,7 @@
       fallback: 'Soubor {f} se nepodařilo načíst ({e}). Zobrazuji vložená testovací data.'
     },
     sk: {
-      title: 'Plani flashcards', subtitle: 'Vyber sadu na precvičovanie.', loading: 'Načítavam sady…',
+      title: 'Flashcards', subtitle: 'Vyber sadu na precvičovanie.', chooseSubject: 'Vyber predmet.', backHome: 'Späť na predmety', noFile: 'pre tento jazyk nie je nastavený súbor', loading: 'Načítavam sady…',
       note: 'Postup sa ukladá len v tomto prehliadači, zvlášť pre každý jazyk.',
       hint: 'Klepnutím kartu otoč', bad: 'Zle', good: 'Správne', back: 'Späť na sady',
       card1: 'kartička', card24: 'kartičky', card5: 'kartičiek',
@@ -321,6 +416,7 @@
   var LANG_KEY = 'kartickyLang';
   var lang = 'cs';
   try { var savedLang = localStorage.getItem(LANG_KEY); if (savedLang && LANGS[savedLang]) lang = savedLang; } catch (e) { /* zůstane čeština */ }
+  function pick(o) { return o && (o[lang] != null ? o[lang] : o.cs) || ''; }
   function T(key, vars) {
     var s = UI[lang][key] != null ? UI[lang][key] : UI.cs[key];
     if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
@@ -335,7 +431,7 @@
 
   function $(s) { return document.querySelector(s); }
   var el = {
-    sets: $('#view-sets'), study: $('#view-study'), list: $('#set-list'),
+    home: $('#view-home'), subjects: $('#subject-list'), setsBack: $('#sets-back'), subjectTitle: $('#subject-title'), sets: $('#view-sets'), study: $('#view-study'), list: $('#set-list'),
     back: $('#back'), title: $('#study-title'), bar: $('#study-bar'),
     progMain: $('#prog-main'), progSide: $('#prog-side'),
     card: $('#card'), faceFront: $('#face-front'), faceBack: $('#face-back'),
@@ -372,6 +468,7 @@
   function visible(set) { return set.cards.filter(function (c) { return !isHidden(set.id, c.id); }); }
 
   var data = null;
+  var subject = null;
   var progress = readStore();
   var hidden = readHidden();
   var session = null;
@@ -444,7 +541,7 @@
     el.openHidden.hidden = !hn;
     if (hn) el.openHidden.textContent = T('hiddenLink', { n: hn });
     if (!data.sets.length) {
-      el.list.innerHTML = '<li class="msg">' + T('noSets', { f: LANGS[lang].file }) + '</li>';
+      el.list.innerHTML = '<li class="msg">' + T('noSets', { f: subject.files[lang] }) + '</li>';
       return;
     }
     el.list.innerHTML = data.sets.map(setHtml).join('');
@@ -470,7 +567,7 @@
       return;
     }
     var m = e.target.closest('.set-main');
-    if (m && !m.disabled) location.hash = 'sada-' + m.getAttribute('data-id');
+    if (m && !m.disabled) location.hash = subject.id + '/sada-' + m.getAttribute('data-id');
   });
 
   /* Výběr další kartičky */
@@ -613,34 +710,76 @@
   }
 
   /* Zobrazení a směrování */
-  function showList() {
+  function hideViews() {
     session = null;
+    el.home.hidden = true;
+    el.sets.hidden = true;
     el.hid.hidden = true;
     el.study.hidden = true;
+  }
+  function renderSubjects() {
+    el.subjects.innerHTML = SUBJECTS.map(function (sj) {
+      return '<li class="set" data-accent="' + esc(sj.theme || 'blue') + '"><button class="set-main" type="button" data-id="' + esc(sj.id) + '">' +
+        '<span class="set-title">' + esc(pick(sj.title)) + '</span>' +
+        (pick(sj.description) ? '<span class="set-desc">' + esc(pick(sj.description)) + '</span>' : '') +
+        '</button></li>';
+    }).join('');
+  }
+  el.subjects.addEventListener('click', function (e) {
+    var b = e.target.closest('.set-main');
+    if (b) location.hash = b.getAttribute('data-id');
+  });
+  el.setsBack.addEventListener('click', function () { location.hash = ''; });
+  function applyTheme(sj) {
+    document.documentElement.setAttribute('data-accent', (sj && sj.theme) || 'blue');
+  }
+  function showHome() {
+    applyTheme(null);
+    closeModal();
+    hideViews();
+    renderSubjects();
+    el.home.hidden = false;
+  }
+  function showList() {
+    hideViews();
+    el.subjectTitle.textContent = pick(subject.title);
     el.sets.hidden = false;
     renderList();
   }
   function openSet(set) {
+    hideViews();
     session = { set: set, card: null, recent: [], cool: {}, picks: 0, revealed: false };
-    el.sets.hidden = true;
-    el.hid.hidden = true;
     el.study.hidden = false;
     el.title.textContent = set.title;
     window.scrollTo(0, 0);
     nextCard();
   }
+  function findSubject(id) {
+    for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === id) return SUBJECTS[i];
+    return null;
+  }
+  // Adresa: (prázdná) = výběr předmětu, #<předmět> = sady, #<předmět>/sada-<id> = studium, #<předmět>/skryte = skryté kartičky.
   function route() {
-    if (!data) return;
     var h = location.hash.slice(1);
+    var parts = h.split('/');
+    var sj = findSubject(parts[0]);
+    if (!sj) {
+      if (h) history.replaceState(null, '', location.pathname + location.search);
+      showHome();
+      return;
+    }
+    applyTheme(sj);
+    if (subject !== sj || !data) { loadSubject(sj); return; }
+    var rest = parts.slice(1).join('/');
     var set = null;
     for (var i = 0; i < data.sets.length; i++) {
-      if ('sada-' + data.sets[i].id === h) { set = data.sets[i]; break; }
+      if ('sada-' + data.sets[i].id === rest) { set = data.sets[i]; break; }
     }
     if (set && !visible(set).length) set = null;
     closeModal();
     if (set) openSet(set);
-    else if (h === 'skryte' && hiddenItems().length) showHidden();
-    else { if (h) { history.replaceState(null, '', location.pathname + location.search); } showList(); }
+    else if (rest === 'skryte' && hiddenItems().length) showHidden();
+    else { if (rest) { history.replaceState(null, '', location.pathname + location.search + '#' + sj.id); } showList(); }
   }
 
   /* Skryté kartičky */
@@ -661,16 +800,14 @@
     renderMath(el.hlist);
   }
   function showHidden() {
-    session = null;
-    el.sets.hidden = true;
-    el.study.hidden = true;
+    hideViews();
     el.hid.hidden = false;
     renderHidden();
     window.scrollTo(0, 0);
   }
   function afterRestore() {
     writeHidden();
-    if (hiddenItems().length) renderHidden(); else location.hash = '';
+    if (hiddenItems().length) renderHidden(); else location.hash = subject.id;
   }
   el.hlist.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-set]');
@@ -683,8 +820,8 @@
     afterRestore();
   });
   el.restoreAll.addEventListener('click', function () { hidden = {}; afterRestore(); });
-  el.hback.addEventListener('click', function () { location.hash = ''; });
-  el.openHidden.addEventListener('click', function () { location.hash = 'skryte'; });
+  el.hback.addEventListener('click', function () { location.hash = subject.id; });
+  el.openHidden.addEventListener('click', function () { location.hash = subject.id + '/skryte'; });
 
   /* Modální okno u kartičky */
   function openModal() {
@@ -705,7 +842,7 @@
     (hidden[set.id] || (hidden[set.id] = {}))[c.id] = 1;
     writeHidden();
     el.modal.hidden = true;
-    if (!visible(set).length) { location.hash = ''; return; }
+    if (!visible(set).length) { location.hash = subject.id; return; }
     nextCard();
   }
   el.more.addEventListener('click', openModal);
@@ -713,7 +850,7 @@
   document.getElementById('modal-cancel').addEventListener('click', closeModal);
   el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
 
-  el.back.addEventListener('click', function () { location.hash = ''; });
+  el.back.addEventListener('click', function () { location.hash = subject.id; });
   el.card.addEventListener('click', flip);
   el.card.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
@@ -732,25 +869,27 @@
     el.list.innerHTML = '<li class="msg">' + esc(T('loadFail')) + esc(msg) + '</li>';
   }
   // Načte soubor s kartičkami pro aktuální jazyk (max. 8 s). Volitelně lze do stránky vložit blok
-  // <script type="application/json" id="cards-inline"> (resp. id="cards-inline-sk") jako zálohu.
-  function loadData() {
-    var cfg = LANGS[lang];
+  // <script type="application/json" id="cards-inline-<předmět>-<jazyk>"> (např. cards-inline-planimetrie-cs) jako zálohu.
+  function loadData(sj) {
+    var file = sj.files && sj.files[lang];
+    var inlineId = 'cards-inline-' + sj.id + '-' + lang;
+    if (!file) return Promise.reject(new Error(T('noFile')));
     return new Promise(function (resolve, reject) {
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () {
         reject(new Error(T('timeout')));
         if (ctrl) ctrl.abort();
       }, 8000);
-      fetch(cfg.file, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+      fetch(file, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (json) { clearTimeout(timer); resolve({ json: json, note: '' }); })
         .catch(function (err) { clearTimeout(timer); reject(err); });
     }).catch(function (err) {
-      var tag = document.getElementById(cfg.inline);
+      var tag = document.getElementById(inlineId);
       if (!tag) throw err;
       return {
         json: JSON.parse(tag.textContent),
-        note: T('fallback', { f: cfg.file, e: err && err.message ? err.message : err })
+        note: T('fallback', { f: file, e: err && err.message ? err.message : err })
       };
     });
   }
@@ -766,12 +905,17 @@
     var btns = document.querySelectorAll('.lang button');
     for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', btns[k].getAttribute('data-lang') === lang ? 'true' : 'false');
   }
-  function load() {
+  function loadSubject(sj) {
     var seq = ++loadSeq;
+    subject = sj;
     data = null;
+    hideViews();
+    el.subjectTitle.textContent = pick(sj.title);
+    el.sets.hidden = false;
     el.warn.hidden = true;
+    el.openHidden.hidden = true;
     el.list.innerHTML = '<li class="msg">' + esc(T('loading')) + '</li>';
-    loadData().then(function (res) {
+    loadData(sj).then(function (res) {
       if (seq !== loadSeq) return;
       data = normalize(res.json);
       if (res.note) { el.warn.textContent = res.note; el.warn.hidden = false; }
@@ -791,17 +935,19 @@
     progress = readStore();
     hidden = readHidden();
     el.modal.hidden = true;
+    loadSeq++;
+    data = null;
+    subject = null;
     applyUi();
-    if (location.hash) location.hash = '';
-    load();
+    if (location.hash) location.hash = ''; else showHome();
   }
   document.querySelector('.lang').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-lang]');
     if (b) setLang(b.getAttribute('data-lang'));
   });
   applyUi();
-  load();
-  window.addEventListener('error', function (e) { if (!data) showError(e.message); });
+  route();
+  window.addEventListener('error', function (e) { if (subject && !data) showError(e.message); });
 })();
 </script>
 </body>
