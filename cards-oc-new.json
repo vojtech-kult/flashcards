@@ -1,0 +1,1054 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "id": "oc-zaklady",
+   "title": "Základy organické chemie",
+   "description": "Organická chemie: základy organické chemie",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-zak-01",
+     "front": "Elektronová konfigurace uhlíku v základním stavu",
+     "back": "$\\mathrm{1s^2\\,2s^2\\,2p_x^1\\,2p_y^1}$ (2 nepárové elektrony, formálně dvojvazný)"
+    },
+    {
+     "id": "oc-zak-02",
+     "front": "Elektronová konfigurace uhlíku v excitovaném stavu",
+     "back": "$\\mathrm{1s^2\\,2s^1\\,2p_x^1\\,2p_y^1\\,2p_z^1}$ (4 nepárové elektrony, čtyřvazný)"
+    },
+    {
+     "id": "oc-zak-03",
+     "front": "Co je hybridizace orbitalů?",
+     "back": "Smísení nehybridních orbitalů (s a p) za vzniku rovnocenných hybridních orbitalů"
+    },
+    {
+     "id": "oc-zak-04",
+     "front": "Hybridizace $\\mathrm{sp^3}$: z čeho vzniká a vazebný úhel",
+     "back": "1 orbital s + 3 orbitaly p → 4 orbitaly $\\mathrm{sp^3}$; úhel $109^\\circ 28'$"
+    },
+    {
+     "id": "oc-zak-05",
+     "front": "Hybridizace $\\mathrm{sp^2}$: z čeho vzniká a vazebný úhel",
+     "back": "1 s + 2 p → 3 orbitaly $\\mathrm{sp^2}$ + 1 nehybridní p; úhel $120^\\circ$"
+    },
+    {
+     "id": "oc-zak-06",
+     "front": "Hybridizace sp: z čeho vzniká a vazebný úhel",
+     "back": "1 s + 1 p → 2 orbitaly sp + 2 nehybridní p; úhel $180^\\circ$"
+    },
+    {
+     "id": "oc-zak-07",
+     "front": "Které orbitaly tvoří vazby σ a π mezi atomy uhlíku?",
+     "back": "σ: hybridní orbitaly\nπ: nehybridní p orbitaly"
+    },
+    {
+     "id": "oc-zak-09",
+     "front": "Vaznost atomu: definice",
+     "back": "Počet vazeb, které může atom vytvořit s jednovazným atomem"
+    },
+    {
+     "id": "oc-zak-15",
+     "front": "Na čem závisí polarita vazby?",
+     "back": "Na rozdílu elektronegativit vázaných atomů; čím větší rozdíl, tím polárnější vazba"
+    },
+    {
+     "id": "oc-zak-16",
+     "front": "Seřaďte podle polarity: C–F, C–Br, C–I, C–Cl",
+     "back": "C–F > C–Cl > C–Br > C–I"
+    },
+    {
+     "id": "oc-zak-17",
+     "front": "Polarizovatelnost vazby: co to je a jak se mění?",
+     "back": "Schopnost elektronů vazby přesouvat se působením vnějšího pole; roste ve skupině, klesá v periodě"
+    },
+    {
+     "id": "oc-zak-20",
+     "front": "Základní dělení vzorců v organické chemii",
+     "back": "Souhrnné a strukturní (konstituční, konfigurační, konformační)"
+    },
+    {
+     "id": "oc-zak-21",
+     "front": "Racionální vzorec",
+     "back": "Konstituční vzorec, ve kterém se některé vazby nevypisují, např. $\\mathrm{CH_3CH_3}$"
+    },
+    {
+     "id": "oc-zak-23",
+     "front": "Čtyři typy projekčních vzorců",
+     "back": "Perspektivní, bočná, Newmanova a Fischerova projekce"
+    },
+    {
+     "id": "oc-zak-24",
+     "front": "Bočná projekce: význam plné čáry, klínu a čárkované čáry",
+     "back": "Plná: v rovině\nKlín: nad rovinou\nČárkovaná: pod rovinou"
+    },
+    {
+     "id": "oc-zak-25",
+     "front": "Newmanova projekce",
+     "back": "Pohled podél vazby C–C, která se promítá do bodu; zadní uhlík je znázorněn kruhem. Konformační vzorec."
+    },
+    {
+     "id": "oc-zak-26",
+     "front": "K čemu slouží Fischerova projekce?",
+     "back": "Jako konfigurační vzorec, hlavně u přírodních látek (např. sacharidů)"
+    },
+    {
+     "id": "oc-zak-30",
+     "front": "Konstituce",
+     "back": "Způsob vzájemného spojení atomů a typy vazeb"
+    },
+    {
+     "id": "oc-zak-31",
+     "front": "Konfigurace",
+     "back": "Prostorové uspořádání atomů, které nelze změnit bez přerušení vazby"
+    },
+    {
+     "id": "oc-zak-32",
+     "front": "Konformace",
+     "back": "Prostorové uspořádání, které lze změnit bez přerušení vazby (rotací kolem jednoduché vazby)"
+    },
+    {
+     "id": "oc-zak-33",
+     "front": "Izomery: definice",
+     "back": "Sloučeniny se stejným souhrnným vzorcem, ale různým spojením nebo prostorovým uspořádáním atomů"
+    },
+    {
+     "id": "oc-zak-34",
+     "front": "Typy konstituční izomerie",
+     "back": "Řetězová, polohová a skupinová (včetně tautomerie)"
+    },
+    {
+     "id": "oc-zak-35",
+     "front": "Typy stereoizomerie",
+     "back": "Geometrická (cis–trans), rotační (konformační) a optická"
+    },
+    {
+     "id": "oc-zak-36",
+     "front": "Řetězová izomerie: podstata a příklad",
+     "back": "Liší se větvením uhlíkatého řetězce: butan a 2-methylpropan"
+    },
+    {
+     "id": "oc-zak-37",
+     "front": "Polohová izomerie: podstata a příklad",
+     "back": "Liší se polohou charakteristické skupiny: 1-chlorpropan a 2-chlorpropan"
+    },
+    {
+     "id": "oc-zak-38",
+     "front": "Skupinová izomerie: podstata a příklad",
+     "back": "Liší se typem charakteristické skupiny: ethanol a dimethylether"
+    },
+    {
+     "id": "oc-zak-39",
+     "front": "Tautomerie: podstata a příklad",
+     "back": "Izomery lišící se polohou atomu H a dvojné vazby: oxo- a enol-forma acetonu"
+    },
+    {
+     "id": "oc-zak-40",
+     "front": "Geometrická izomerie: cis a trans",
+     "back": "cis: substituenty na stejné straně dvojné vazby\ntrans: na opačných stranách\nNověji se používá označení Z a E."
+    },
+    {
+     "id": "oc-zak-41",
+     "front": "Která konformace je stabilnější: zákrytová, nebo nezákrytová?",
+     "back": "Nezákrytová (menší vzájemné interakce atomů a skupin)"
+    },
+    {
+     "id": "oc-zak-42",
+     "front": "Enantiomery",
+     "back": "Stereoizomery, které jsou vzájemně zrcadlovými obrazy; otáčejí rovinu polarizovaného světla o stejný úhel opačným směrem"
+    },
+    {
+     "id": "oc-zak-43",
+     "front": "Racemát",
+     "back": "Směs enantiomerů v poměru 1 : 1; je opticky neaktivní"
+    },
+    {
+     "id": "oc-zak-44",
+     "front": "Centrum chirality",
+     "back": "Atom (typicky uhlík) se čtyřmi různými atomy nebo skupinami; též stereogenní centrum"
+    },
+    {
+     "id": "oc-zak-47",
+     "front": "Rozdíl mezi uhlovodíky a jejich deriváty",
+     "back": "Uhlovodíky obsahují jen C a H; deriváty i další atomy (O, N, S, halogeny)"
+    },
+    {
+     "id": "oc-zak-48",
+     "front": "Dělení uhlovodíků podle tvaru řetězce a vazeb",
+     "back": "Acyklické a cyklické; nasycené, nenasycené a (u cyklických) aromatické"
+    },
+    {
+     "id": "oc-zak-49",
+     "front": "Obecné schéma derivátu uhlovodíku",
+     "back": "R–X (R = uhlovodíkový zbytek, X = charakteristická skupina)"
+    },
+    {
+     "id": "oc-zak-55",
+     "front": "Kritéria volby hlavního řetězce (v pořadí)",
+     "back": "1. nejvíce důležitých charakteristických skupin\n2. nejvíce násobných vazeb\n3. nejvíce atomů C\n4. nejvíce dvojných vazeb"
+    },
+    {
+     "id": "oc-zak-56",
+     "front": "Pořadí přednosti: kyseliny, aldehydy, ketony, alkoholy, aminy",
+     "back": "Karboxylové kyseliny > aldehydy > ketony > alkoholy > aminy"
+    },
+    {
+     "id": "oc-zak-57",
+     "front": "Karboxylová skupina: předpona a přípona",
+     "back": "Předpona karboxy-; přípona -ová kyselina nebo -karboxylová kyselina"
+    },
+    {
+     "id": "oc-zak-58",
+     "front": "Aldehydy a ketony: přípony",
+     "back": "Aldehydy: -al nebo -karbaldehyd\nKetony: -on"
+    },
+    {
+     "id": "oc-zak-61",
+     "front": "Systematický název $\\mathrm{CH_3CH_2CH(Cl)CH_2OH}$",
+     "back": "2-chlorbutan-1-ol"
+    },
+    {
+     "id": "oc-zak-64",
+     "front": "Tři hlediska klasifikace organických reakcí",
+     "back": "Způsob štěpení vazby, charakter reagujících částic, strukturní změny reaktantů"
+    },
+    {
+     "id": "oc-zak-65",
+     "front": "Homolytické vs. heterolytické štěpení",
+     "back": "Homolýza: symetrické, vznikají radikály\nHeterolýza: asymetrické, vznikají ionty"
+    },
+    {
+     "id": "oc-zak-66",
+     "front": "Elektrofil: definice a příklady",
+     "back": "Akceptor elektronového páru (Lewisova kyselina): $\\mathrm{H^+}$, $\\mathrm{NO_2^+}$, $\\mathrm{CH_3^+}$, $\\mathrm{SO_3}$"
+    },
+    {
+     "id": "oc-zak-67",
+     "front": "Nukleofil: definice a příklady",
+     "back": "Donor elektronového páru (Lewisova báze): $\\mathrm{OH^-}$, $\\mathrm{Cl^-}$, $\\mathrm{H_2O}$, $\\mathrm{NH_3}$"
+    },
+    {
+     "id": "oc-zak-68",
+     "front": "Adiční reakce",
+     "back": "Na násobnou vazbu se váže další molekula; násobnost vazby klesá"
+    },
+    {
+     "id": "oc-zak-69",
+     "front": "Eliminační reakce",
+     "back": "Z molekuly se odštěpí menší molekula a vznikne násobná vazba"
+    },
+    {
+     "id": "oc-zak-70",
+     "front": "Substituční reakce",
+     "back": "Atom nebo skupina se nahradí jiným atomem nebo skupinou"
+    },
+    {
+     "id": "oc-zak-71",
+     "front": "Molekulární přesmyk",
+     "back": "Přeskupení atomů v rámci jedné molekuly"
+    },
+    {
+     "id": "oc-zak-72",
+     "front": "Adice HBr na ethen: jaký vliv mají peroxidy?",
+     "back": "Bez peroxidů elektrofilní adice; s peroxidy radikálová adice"
+    },
+    {
+     "id": "oc-zak-74",
+     "front": "Kroky elektrofilní adice HBr na ethen",
+     "back": "1. vznik $\\mathrm{H^+}$ a $\\mathrm{Br^-}$\n2. π-komplex ethenu s $\\mathrm{H^+}$\n3. karbokation $\\mathrm{CH_3CH_2^+}$\n4. navázání $\\mathrm{Br^-}$"
+    },
+    {
+     "id": "oc-zak-79",
+     "front": "Substituční efekt a jeho tři typy",
+     "back": "Působení substituentu na reakční centrum: indukční, mezomerní a sterický"
+    },
+    {
+     "id": "oc-zak-80",
+     "front": "Indukční efekt",
+     "back": "Přenáší se po σ vazbách, jen na krátkou vzdálenost"
+    },
+    {
+     "id": "oc-zak-81",
+     "front": "Mezomerní efekt",
+     "back": "Přenáší se po π vazbách (i za účasti volných n elektronů), na delší vzdálenost"
+    },
+    {
+     "id": "oc-zak-83",
+     "front": "Příklady substituentů s efektem +I, −I, +M, −M",
+     "back": "+I: $\\mathrm{-CH_3}$\n−I: –OH\n+M: $\\mathrm{-NH_2}$\n−M: $\\mathrm{-NO_2}$"
+    },
+    {
+     "id": "oc-zak-84",
+     "front": "Proč je kyselina chloroctová silnější než octová?",
+     "back": "Chlor má −I efekt a stabilizuje vzniklý anion ($\\mathrm{p}K_a$ 2,86 vs. 4,76)"
+    },
+    {
+     "id": "oc-zak-87",
+     "front": "Sterický efekt: definice a příklad",
+     "back": "Prostorové bránění u reakčního centra; např. obtížná esterifikace 2-methylpropan-2-olu"
+    }
+   ]
+  },
+  {
+   "id": "oc-uhlovodiky",
+   "title": "Uhlovodíky",
+   "description": "Organická chemie: uhlovodíky",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-alk-01",
+     "front": "Alkany: obecný vzorec",
+     "back": "$\\mathrm{C}_n\\mathrm{H}_{2n+2}$"
+    },
+    {
+     "id": "oc-alk-02",
+     "front": "Cykloalkany (monocyklické): obecný vzorec",
+     "back": "$\\mathrm{C}_n\\mathrm{H}_{2n}$"
+    },
+    {
+     "id": "oc-alk-03",
+     "front": "Alkany: typ vazeb, hybridizace a vazebný úhel",
+     "back": "Jen vazby σ, uhlík $\\mathrm{sp^3}$, úhel $109^\\circ 28'$"
+    },
+    {
+     "id": "oc-alk-05",
+     "front": "Rozpustnost alkanů",
+     "back": "Nepolární: rozpouštějí se v nepolárních rozpouštědlech, ne ve vodě"
+    },
+    {
+     "id": "oc-alk-08",
+     "front": "Příprava alkanů Wurtzovou syntézou",
+     "back": "Halogenderivát + sodík:\n$\\mathrm{2\\,R{-}X + 2\\,Na \\rightarrow R{-}R + 2\\,NaX}$"
+    },
+    {
+     "id": "oc-alk-10",
+     "front": "Jak se štěpí vazby alkanů a jaké jsou jejich hlavní reakce?",
+     "back": "Homolyticky (radikálově); hlavně substituce a eliminace"
+    },
+    {
+     "id": "oc-alk-11",
+     "front": "Halogenace alkanů: mechanismus a podmínky",
+     "back": "Radikálová substituce za UV záření"
+    },
+    {
+     "id": "oc-alk-12",
+     "front": "Tři fáze radikálové chlorace methanu",
+     "back": "Iniciace: $\\mathrm{Cl_2 \\rightarrow 2\\,Cl\\cdot}$\nPropagace: $\\mathrm{Cl\\cdot + CH_4 \\rightarrow CH_3\\cdot + HCl}$, $\\mathrm{CH_3\\cdot + Cl_2 \\rightarrow CH_3Cl + Cl\\cdot}$\nTerminace: spojování radikálů"
+    },
+    {
+     "id": "oc-alk-13",
+     "front": "Produkty postupné chlorace methanu",
+     "back": "$\\mathrm{CH_3Cl}$, $\\mathrm{CH_2Cl_2}$, $\\mathrm{CHCl_3}$, $\\mathrm{CCl_4}$"
+    },
+    {
+     "id": "oc-alk-14",
+     "front": "Sulfochlorace alkanů",
+     "back": "$\\mathrm{R{-}H + SO_2 + Cl_2 \\xrightarrow{UV} R{-}SO_2Cl + HCl}$\nMeziprodukty pro tenzidy."
+    },
+    {
+     "id": "oc-alk-15",
+     "front": "Dehydrogenace alkanů",
+     "back": "Odštěpí se $\\mathrm{H_2}$ a vznikne alken; vysoká teplota, s katalyzátorem (Pt, Pd, Ni) nižší"
+    },
+    {
+     "id": "oc-alk-18",
+     "front": "Nejstabilnější konformace cyklohexanu",
+     "back": "Židličková (stabilnější než vaničková)"
+    },
+    {
+     "id": "oc-ake-01",
+     "front": "Alkeny (jedna dvojná vazba, acyklické): obecný vzorec",
+     "back": "$\\mathrm{C}_n\\mathrm{H}_{2n}$"
+    },
+    {
+     "id": "oc-ake-02",
+     "front": "Alkeny: složení dvojné vazby, hybridizace a úhel",
+     "back": "1 vazba σ + 1 vazba π; uhlík $\\mathrm{sp^2}$, úhel $120^\\circ$"
+    },
+    {
+     "id": "oc-ake-03",
+     "front": "Tři typy uspořádání dvojných vazeb v dienech",
+     "back": "Kumulované (C=C=C)\nKonjugované (C=C–C=C)\nIzolované (C=C–C–C=C)"
+    },
+    {
+     "id": "oc-ake-06",
+     "front": "Typické reakce alkenů",
+     "back": "Adice na dvojnou vazbu (elektrofilní nebo radikálové), polymerace, oxidace"
+    },
+    {
+     "id": "oc-ake-07",
+     "front": "Hydrogenace alkenů: katalyzátor a produkt",
+     "back": "$\\mathrm{H_2}$ za katalýzy Pt, Pd nebo Ni → alkan"
+    },
+    {
+     "id": "oc-ake-08",
+     "front": "Markovnikovovo pravidlo",
+     "back": "Při adici HX se H váže na ten uhlík dvojné vazby, který má víc atomů H"
+    },
+    {
+     "id": "oc-ake-09",
+     "front": "Propen + HCl: produkt a proč",
+     "back": "2-chlorpropan; vzniká přes stabilnější sekundární karbokation"
+    },
+    {
+     "id": "oc-ake-10",
+     "front": "Adice bromu na propen",
+     "back": "Elektrofilní adice → 1,2-dibrompropan"
+    },
+    {
+     "id": "oc-ake-11",
+     "front": "Hydratace alkenů",
+     "back": "$\\mathrm{H_2O}$ za kyselé katalýzy ($\\mathrm{H_2SO_4}$, $\\mathrm{H_3PO_4}$) → alkohol, podle Markovnikova"
+    },
+    {
+     "id": "oc-ake-12",
+     "front": "Možné produkty oxidace alkenů ($\\mathrm{KMnO_4}$, $\\mathrm{O_3}$)",
+     "back": "Dioly, epoxidy, aldehydy, karboxylové kyseliny"
+    },
+    {
+     "id": "oc-ake-13",
+     "front": "Dielsova–Alderova reakce",
+     "back": "Konjugovaný dien + alken za tepla → derivát cyklohexenu"
+    },
+    {
+     "id": "oc-ake-14",
+     "front": "Polymerace ethenu a propenu",
+     "back": "Ethen → polyethylen\nPropen → polypropylen"
+    },
+    {
+     "id": "oc-aky-01",
+     "front": "Alkyny (jedna trojná vazba, acyklické): obecný vzorec",
+     "back": "$\\mathrm{C}_n\\mathrm{H}_{2n-2}$"
+    },
+    {
+     "id": "oc-aky-02",
+     "front": "Alkyny: složení trojné vazby, hybridizace a úhel",
+     "back": "1 vazba σ + 2 vazby π; uhlík sp, úhel $180^\\circ$"
+    },
+    {
+     "id": "oc-aky-03",
+     "front": "Příprava ethynu z karbidu vápenatého",
+     "back": "$\\mathrm{CaC_2 + 2\\,H_2O \\rightarrow C_2H_2 + Ca(OH)_2}$"
+    },
+    {
+     "id": "oc-aky-05",
+     "front": "Jak prodloužit řetězec alkynu?",
+     "back": "Acetylid sodný + halogenderivát:\n$\\mathrm{CH_3I + NaC{\\equiv}CH \\rightarrow CH_3C{\\equiv}CH + NaI}$"
+    },
+    {
+     "id": "oc-aky-06",
+     "front": "Adice na alkyny ve srovnání s alkeny",
+     "back": "Probíhají obtížněji; mohou být elektrofilní i nukleofilní"
+    },
+    {
+     "id": "oc-aky-08",
+     "front": "Adice HCl a HCN na ethyn",
+     "back": "HCl → vinylchlorid (pro PVC)\nHCN → akrylonitril (pro PAN)"
+    },
+    {
+     "id": "oc-aky-09",
+     "front": "Adice vody na ethyn: katalyzátor a produkt",
+     "back": "$\\mathrm{Hg^{2+}}$; nestálý vinylalkohol přesmykuje na acetaldehyd"
+    },
+    {
+     "id": "oc-aky-11",
+     "front": "Acetylidy: jak vznikají a proč?",
+     "back": "Ethyn je velmi slabá kyselina; s Na v kapalném $\\mathrm{NH_3}$ nebo s $\\mathrm{NaNH_2}$ tvoří soli. Acetylidy Ag a Cu jsou výbušné."
+    },
+    {
+     "id": "oc-aky-12",
+     "front": "Cyklizace ethynu",
+     "back": "3 molekuly → benzen\n4 molekuly → cyklooktatetraen"
+    },
+    {
+     "id": "oc-are-01",
+     "front": "Benzen: souhrnný vzorec",
+     "back": "$\\mathrm{C_6H_6}$"
+    },
+    {
+     "id": "oc-are-02",
+     "front": "Pravidla aromaticity",
+     "back": "Cyklická, rovinná molekula s konjugovaným systémem a $4n+2$ π (nebo n) elektrony"
+    },
+    {
+     "id": "oc-are-04",
+     "front": "Polohy ortho, meta, para",
+     "back": "ortho: 1,2\nmeta: 1,3\npara: 1,4"
+    },
+    {
+     "id": "oc-are-06",
+     "front": "Zdroje a výroba arenů",
+     "back": "Černouhelný dehet (karbonizace uhlí) a aromatizace ropných frakcí"
+    },
+    {
+     "id": "oc-are-08",
+     "front": "Nejdůležitější reakce arenů a proč",
+     "back": "Elektrofilní aromatická substituce, protože zachovává aromatický systém"
+    },
+    {
+     "id": "oc-are-09",
+     "front": "Halogenace benzenu: katalyzátor, elektrofil, produkt",
+     "back": "$\\mathrm{AlCl_3}$ nebo $\\mathrm{FeCl_3}$; $\\mathrm{Cl^+}$; chlorbenzen + HCl"
+    },
+    {
+     "id": "oc-are-10",
+     "front": "Nitrace benzenu: činidla, elektrofil, produkt",
+     "back": "$\\mathrm{HNO_3 + H_2SO_4}$; $\\mathrm{NO_2^+}$; nitrobenzen"
+    },
+    {
+     "id": "oc-are-11",
+     "front": "Sulfonace benzenu: činidlo a produkt",
+     "back": "Oleum (elektrofil $\\mathrm{SO_3}$) → benzensulfonová kyselina"
+    },
+    {
+     "id": "oc-are-12",
+     "front": "Friedelova–Craftsova alkylace",
+     "back": "Aren + alkylhalogenid ($\\mathrm{AlCl_3}$); benzen + $\\mathrm{CH_3Cl}$ → toluen"
+    },
+    {
+     "id": "oc-are-13",
+     "front": "Friedelova–Craftsova acylace",
+     "back": "Aren + acylhalogenid nebo anhydrid ($\\mathrm{AlCl_3}$); s acetylchloridem vzniká acetofenon"
+    },
+    {
+     "id": "oc-are-14",
+     "front": "Mechanismus elektrofilní aromatické substituce (hlavní kroky)",
+     "back": "π-komplex → σ-komplex (dočasný zánik aromaticity) → π-komplex → odštěpení $\\mathrm{H^+}$"
+    },
+    {
+     "id": "oc-are-15",
+     "front": "Adiční reakce benzenu",
+     "back": "$\\mathrm{3\\,H_2}$ (Pt) → cyklohexan\n$\\mathrm{3\\,Cl_2}$ (UV) → hexachlorcyklohexan"
+    },
+    {
+     "id": "oc-are-16",
+     "front": "Chlorace toluenu s $\\mathrm{AlCl_3}$ a za UV záření",
+     "back": "$\\mathrm{AlCl_3}$: substituce na jádře (ortho, para)\nUV: radikálová substituce na methylu"
+    }
+   ]
+  },
+  {
+   "id": "oc-halogenderivaty",
+   "title": "Halogenderiváty",
+   "description": "Organická chemie: halogenderiváty",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-hal-01",
+     "front": "Halogenderiváty: obecný vzorec",
+     "back": "R–X, kde X = F, Cl, Br, I"
+    },
+    {
+     "id": "oc-hal-03",
+     "front": "Příprava halogenderivátů z uhlovodíků",
+     "back": "Substituce alkanů a arenů; adice halogenů nebo halogenvodíků na alkeny a alkyny"
+    },
+    {
+     "id": "oc-hal-06",
+     "front": "Nejdůležitější reakce halogenderivátů",
+     "back": "Nukleofilní substituce: C nese $\\delta+$ a napadá ho nukleofil"
+    },
+    {
+     "id": "oc-hal-07",
+     "front": "Reaktivita R–X při nukleofilní substituci podle halogenu",
+     "back": "R–I > R–Br > R–Cl > R–F"
+    },
+    {
+     "id": "oc-hal-08",
+     "front": "Reaktivita uhlovodíkového zbytku při $\\mathrm{S_N1}$",
+     "back": "Terciární > sekundární > primární"
+    },
+    {
+     "id": "oc-hal-09",
+     "front": "$\\mathrm{S_N1}$: mechanismus a příklad",
+     "back": "Dva kroky: vznik karbokationtu, pak reakce s nukleofilem; např. $\\mathrm{(CH_3)_3CCl}$"
+    },
+    {
+     "id": "oc-hal-10",
+     "front": "$\\mathrm{S_N2}$: mechanismus a příklad",
+     "back": "Jeden krok přes tranzitní stav; vazby zanikají a vznikají současně; např. $\\mathrm{CH_3Cl + OH^-}$"
+    },
+    {
+     "id": "oc-hal-11",
+     "front": "Produkty R–Cl s NaOH, NaOR′ a NaOOCR′",
+     "back": "Alkohol, ether, ester"
+    },
+    {
+     "id": "oc-hal-13",
+     "front": "Reakce $\\mathrm{CH_3I}$ s amoniakem",
+     "back": "Alkylace: vzniká methylamin (a další alkylované produkty)"
+    },
+    {
+     "id": "oc-hal-14",
+     "front": "Proč jsou vinylchlorid a chlorbenzen málo reaktivní?",
+     "back": "Volný pár Cl je v konjugaci s π elektrony (+M), vazba C–Cl je pevnější"
+    },
+    {
+     "id": "oc-hal-15",
+     "front": "Proč jsou allylchlorid a benzylchlorid velmi reaktivní?",
+     "back": "Tvoří kationty stabilizované delokalizací"
+    },
+    {
+     "id": "oc-hal-16",
+     "front": "Eliminace z halogenderivátů: podmínky",
+     "back": "−HX v alkalickém prostředí; $\\mathrm{-X_2}$ pomocí kovu (Zn). Vzniká alken."
+    },
+    {
+     "id": "oc-hal-18",
+     "front": "Grignardovo činidlo: příprava",
+     "back": "$\\mathrm{R{-}X + Mg \\rightarrow R{-}MgX}$"
+    },
+    {
+     "id": "oc-hal-20",
+     "front": "Jak freony poškozují ozonovou vrstvu?",
+     "back": "UV záření z nich odštěpí $\\mathrm{Cl\\cdot}$, který rozkládá ozon: $\\mathrm{Cl\\cdot + O_3 \\rightarrow ClO\\cdot + O_2}$"
+    }
+   ]
+  },
+  {
+   "id": "oc-hydroxyderivaty",
+   "title": "Alkoholy, fenoly a ethery",
+   "description": "Organická chemie: alkoholy, fenoly a ethery",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-alh-01",
+     "front": "Alkoholy: obecný vzorec",
+     "back": "R–OH\nNasycené jednosytné: $\\mathrm{C}_n\\mathrm{H}_{2n+1}\\mathrm{OH}$"
+    },
+    {
+     "id": "oc-alh-02",
+     "front": "Proč mají alkoholy vysokou teplotu varu?",
+     "back": "Molekuly tvoří vodíkové vazby (asociáty)"
+    },
+    {
+     "id": "oc-alh-03",
+     "front": "Rozpustnost alkoholů ve vodě",
+     "back": "Methanol až propanol se mísí neomezeně; od butanolu s délkou řetězce klesá"
+    },
+    {
+     "id": "oc-alh-04",
+     "front": "Které sloučeniny s –OH jsou nestálé?",
+     "back": "Se skupinou –OH na uhlíku dvojné vazby a s více –OH na jednom uhlíku"
+    },
+    {
+     "id": "oc-alh-06",
+     "front": "Příprava alkoholů",
+     "back": "Hydratace alkenů\nHydrolýza halogenderivátů (NaOH)\nRedukce aldehydů a ketonů\nReakce s organokovovými sloučeninami"
+    },
+    {
+     "id": "oc-alh-08",
+     "front": "Acidobazické chování alkoholů",
+     "back": "Slabé kyseliny (se silnou bází alkoholáty) i slabé báze (se silnou kyselinou oxoniové soli)"
+    },
+    {
+     "id": "oc-alh-11",
+     "front": "Oxidace primárních, sekundárních a terciárních alkoholů",
+     "back": "Primární → aldehyd → karboxylová kyselina\nSekundární → keton\nTerciární → za běžných podmínek nereagují"
+    },
+    {
+     "id": "oc-alh-12",
+     "front": "Barevná změna při oxidaci alkoholu dichromanem",
+     "back": "Oranžový $\\mathrm{K_2Cr_2O_7}$ → zelený $\\mathrm{Cr_2(SO_4)_3}$"
+    },
+    {
+     "id": "oc-alh-13",
+     "front": "Esterifikace alkoholu",
+     "back": "Alkohol + kyselina ⇌ ester + voda (acylace na kyslíku)"
+    },
+    {
+     "id": "oc-alh-14",
+     "front": "Čím je nebezpečný methanol?",
+     "back": "Poškozuje zrakový nerv, může způsobit oslepnutí"
+    },
+    {
+     "id": "oc-fen-01",
+     "front": "Fenoly: definice",
+     "back": "–OH skupina vázaná přímo na aromatickém jádře"
+    },
+    {
+     "id": "oc-fen-02",
+     "front": "Proč jsou fenoly kyselejší než alkoholy?",
+     "back": "Fenolátový anion je stabilizován delokalizací elektronů"
+    },
+    {
+     "id": "oc-fen-03",
+     "front": "Příprava fenolů",
+     "back": "Alkalické tavení sulfonových kyselin nebo hydrolýza aromatických halogenderivátů (vysoká teplota a tlak)"
+    },
+    {
+     "id": "oc-fen-04",
+     "front": "Kumenová metoda",
+     "back": "Kumen + $\\mathrm{O_2}$ → hydroperoxid → fenol + aceton"
+    },
+    {
+     "id": "oc-fen-05",
+     "front": "Fenol + NaOH; fenolát + alkylhalogenid",
+     "back": "Vzniká fenolát sodný; s alkylhalogenidem ether"
+    },
+    {
+     "id": "oc-fen-06",
+     "front": "Kam řídí –OH elektrofilní substituci na benzenu a proč?",
+     "back": "Do poloh 2, 4, 6; efekt +M"
+    },
+    {
+     "id": "oc-fen-07",
+     "front": "Bromace fenolu",
+     "back": "Probíhá okamžitě i bez katalyzátoru → 2,4,6-tribromfenol"
+    },
+    {
+     "id": "oc-eth-01",
+     "front": "Ethery: obecný vzorec",
+     "back": "R–O–R′"
+    },
+    {
+     "id": "oc-eth-02",
+     "front": "Proč mají ethery nižší teplotu varu než alkoholy?",
+     "back": "Netvoří mezi sebou vodíkové vazby"
+    },
+    {
+     "id": "oc-eth-03",
+     "front": "Příprava symetrických etherů",
+     "back": "2 alkoholy + konc. $\\mathrm{H_2SO_4}$ → ether + voda"
+    },
+    {
+     "id": "oc-eth-04",
+     "front": "Příprava etherů z halogenderivátů",
+     "back": "Alkylhalogenid + alkoholát nebo fenolát; např. fenolát sodný + $\\mathrm{CH_3I}$ → anisol"
+    },
+    {
+     "id": "oc-eth-05",
+     "front": "Proč je oxiran na rozdíl od jiných etherů reaktivní?",
+     "back": "Velké vnitřní pnutí tříčlenného kruhu"
+    },
+    {
+     "id": "oc-eth-06",
+     "front": "Reakce oxiranu s HCl, $\\mathrm{H_2O}$ a $\\mathrm{NH_3}$",
+     "back": "2-chlorethanol, ethylenglykol, 2-aminoethanol"
+    }
+   ]
+  },
+  {
+   "id": "oc-karbonyly-kyseliny",
+   "title": "Karbonylové sloučeniny, kyseliny a deriváty",
+   "description": "Organická chemie: karbonylové sloučeniny, kyseliny a deriváty",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-ald-01",
+     "front": "Aldehydy a ketony: obecné vzorce",
+     "back": "Aldehyd: R–CHO\nKeton: R–CO–R′\nNasycené acyklické: $\\mathrm{C}_n\\mathrm{H}_{2n}\\mathrm{O}$"
+    },
+    {
+     "id": "oc-ald-03",
+     "front": "Příprava aldehydů a ketonů",
+     "back": "Oxidace nebo dehydrogenace alkoholů (primární → aldehyd, sekundární → keton)"
+    },
+    {
+     "id": "oc-ald-04",
+     "front": "Typická reakce karbonylové skupiny",
+     "back": "Nukleofilní adice; nukleofil napadá uhlík s $\\delta+$"
+    },
+    {
+     "id": "oc-ald-05",
+     "front": "Aldehyd + alkohol ($\\mathrm{H^+}$)",
+     "back": "Poloacetal"
+    },
+    {
+     "id": "oc-ald-06",
+     "front": "Aldehyd + primární amin",
+     "back": "Imin (–C=N–) + voda"
+    },
+    {
+     "id": "oc-ald-07",
+     "front": "Oxidace aldehydů",
+     "back": "Vznikají karboxylové kyseliny ($\\mathrm{KMnO_4}$, $\\mathrm{K_2Cr_2O_7}$, vzdušný $\\mathrm{O_2}$)"
+    },
+    {
+     "id": "oc-ald-08",
+     "front": "Tollensovo činidlo",
+     "back": "Amoniakální roztok $\\mathrm{AgNO_3}$; aldehyd vyloučí stříbro (zrcátko)"
+    },
+    {
+     "id": "oc-ald-09",
+     "front": "Redukce aldehydů a ketonů",
+     "back": "Vznikají alkoholy ($\\mathrm{H_2}$ + katalyzátor, $\\mathrm{LiAlH_4}$, organokovy)"
+    },
+    {
+     "id": "oc-kys-01",
+     "front": "Karboxylové kyseliny: obecný vzorec",
+     "back": "R–COOH\nNasycené monokarboxylové: $\\mathrm{C}_n\\mathrm{H}_{2n}\\mathrm{O_2}$"
+    },
+    {
+     "id": "oc-kys-02",
+     "front": "Triviální názvy: methanová, ethandiová, butanová, butandiová",
+     "back": "Mravenčí, šťavelová, máselná, jantarová"
+    },
+    {
+     "id": "oc-kys-03",
+     "front": "Příprava karboxylových kyselin",
+     "back": "Oxidace alkoholů, aldehydů a alkylarenů; hydrolýza nitrilů"
+    },
+    {
+     "id": "oc-kys-04",
+     "front": "Oxidace toluenu a naftalenu ($\\mathrm{KMnO_4}$)",
+     "back": "Kyselina benzoová a kyselina ftalová"
+    },
+    {
+     "id": "oc-kys-06",
+     "front": "Proč karboxylové kyseliny snadno odštěpují $\\mathrm{H^+}$?",
+     "back": "Karboxylátový anion je stabilizován delokalizací"
+    },
+    {
+     "id": "oc-kys-08",
+     "front": "Zmýdelnění",
+     "back": "Alkalická hydrolýza esterů; z tuků vzniká mýdlo"
+    },
+    {
+     "id": "oc-sub-01",
+     "front": "Substituční vs. funkční deriváty karboxylových kyselin",
+     "back": "Substituční: nahrazen H v uhlovodíkovém řetězci\nFunkční: nahrazena –OH skupina karboxylu"
+    },
+    {
+     "id": "oc-sub-02",
+     "front": "Hlavní typy substitučních derivátů",
+     "back": "Halogenkyseliny, hydroxykyseliny, aminokyseliny (a oxokyseliny)"
+    },
+    {
+     "id": "oc-sub-07",
+     "front": "Vnitřní sůl aminokyseliny (glycin)",
+     "back": "$\\mathrm{^{+}H_3N{-}CH_2{-}COO^{-}}$"
+    },
+    {
+     "id": "oc-sub-08",
+     "front": "Peptidická vazba",
+     "back": "Amidová vazba –CO–NH– mezi aminokyselinami"
+    },
+    {
+     "id": "oc-sub-09",
+     "front": "Kolbeho syntéza",
+     "back": "Fenolát sodný + $\\mathrm{CO_2}$ → po okyselení kyselina salicylová"
+    },
+    {
+     "id": "oc-sub-10",
+     "front": "Příprava aspirinu",
+     "back": "Acetylace kyseliny salicylové acetanhydridem"
+    },
+    {
+     "id": "oc-fd-01",
+     "front": "Funkční deriváty karboxylových kyselin: obecný vzorec a typy",
+     "back": "R–CO–X\nHalogenidy (X = halogen), estery (OR′), amidy ($\\mathrm{NH_2}$, NHR, $\\mathrm{NR_2}$), anhydridy (OCOR)\nPatří k nim i nitrily R–CN."
+    },
+    {
+     "id": "oc-fd-02",
+     "front": "Příprava acylhalogenidů",
+     "back": "Kyselina + halogenid fosforu nebo síry; $\\mathrm{CH_3COOH + SOCl_2 \\rightarrow CH_3COCl + HCl + SO_2}$"
+    },
+    {
+     "id": "oc-fd-03",
+     "front": "Příprava esterů",
+     "back": "Esterifikace (kyselina + alkohol, $\\mathrm{H^+}$) nebo alkohol + acylhalogenid či anhydrid"
+    },
+    {
+     "id": "oc-fd-05",
+     "front": "Hydrolýza esteru",
+     "back": "Kyselá nebo zásaditá katalýza → kyselina (v zásadě její sůl) + alkohol"
+    },
+    {
+     "id": "oc-fd-06",
+     "front": "Nejreaktivnější funkční deriváty a jejich využití",
+     "back": "Halogenidy a anhydridy; acylační činidla"
+    },
+    {
+     "id": "oc-fd-09",
+     "front": "Hydrolýza nitrilů",
+     "back": "Nitril → amid → karboxylová kyselina + $\\mathrm{NH_3}$ (nitrilová syntéza)"
+    },
+    {
+     "id": "oc-uhl-01",
+     "front": "Co je močovina a fosgen?",
+     "back": "Močovina: diamid kyseliny uhličité, $\\mathrm{CO(NH_2)_2}$\nFosgen: její dichlorid, $\\mathrm{COCl_2}$"
+    },
+    {
+     "id": "oc-uhl-04",
+     "front": "Urethany",
+     "back": "Estery kyseliny karbamové; např. insekticid karbaryl, polyurethany"
+    }
+   ]
+  },
+  {
+   "id": "oc-dusikate-derivaty",
+   "title": "Dusíkaté deriváty",
+   "description": "Organická chemie: dusíkaté deriváty",
+   "frontLabel": "Otázka",
+   "backLabel": "Odpověď",
+   "cards": [
+    {
+     "id": "oc-nit-01",
+     "front": "Nitro a nitrososloučeniny: obecné vzorce",
+     "back": "R–$\\mathrm{NO_2}$ a R–NO"
+    },
+    {
+     "id": "oc-nit-02",
+     "front": "Jaký elektronový efekt má nitroskupina?",
+     "back": "Záporný mezomerní efekt (−M); dusík nese kladný náboj"
+    },
+    {
+     "id": "oc-nit-03",
+     "front": "Tautomerie alifatických nitrosolátek",
+     "back": "Nitrosoforma ⇌ oximová forma; rovnováha výrazně posunuta k oximu\n$\\mathrm{CH_3{-}N{=}O \\rightleftharpoons CH_2{=}N{-}OH}$"
+    },
+    {
+     "id": "oc-nit-06",
+     "front": "$\\mathrm{CH_3Br + NaNO_2}$: jaké produkty vznikají a proč?",
+     "back": "Nitromethan a methylnitrit\nDusitanový anion má dvě nukleofilní centra (N a O)"
+    },
+    {
+     "id": "oc-nit-08",
+     "front": "Příprava aromatických nitrosloučenin",
+     "back": "Nitrace arenů nitrační směsí (konc. $\\mathrm{HNO_3 + H_2SO_4}$)"
+    },
+    {
+     "id": "oc-nit-10",
+     "front": "Redukce nitrobenzenu v kyselém, neutrálním a zásaditém prostředí (Zn)",
+     "back": "Kyselé: anilin\nNeutrální: N-fenylhydroxylamin\nZásadité: hydrazobenzen"
+    },
+    {
+     "id": "oc-ami-01",
+     "front": "Primární, sekundární a terciární aminy: obecné vzorce",
+     "back": "$\\mathrm{R{-}NH_2}$, $\\mathrm{R_2NH}$, $\\mathrm{R_3N}$\nRozlišují se podle počtu uhlovodíkových zbytků na atomu N."
+    },
+    {
+     "id": "oc-ami-02",
+     "front": "Kvarterní amoniová sůl: obecný vzorec",
+     "back": "$\\mathrm{R_4N^{+}X^{-}}$"
+    },
+    {
+     "id": "oc-ami-06",
+     "front": "Dusíkaté heterocykly: pyrrol, pyrrolidin, pyridin, piperidin",
+     "back": "Pyrrol: pětičlenný aromatický\nPyrrolidin: pětičlenný nasycený\nPyridin: šestičlenný aromatický\nPiperidin: šestičlenný nasycený"
+    },
+    {
+     "id": "oc-ami-09",
+     "front": "Příprava alifatických aminů",
+     "back": "Alkylace amoniaku alkylhalogenidy; vzniká směs primárního, sekundárního, terciárního aminu a kvarterní soli"
+    },
+    {
+     "id": "oc-ami-10",
+     "front": "Příprava aromatických aminů",
+     "back": "Redukce aromatických nitrosloučenin kovy nebo $\\mathrm{H_2}$ s katalyzátorem"
+    },
+    {
+     "id": "oc-ami-11",
+     "front": "Acidobazická povaha aminů",
+     "back": "Zásady; s kyselinami tvoří amoniové soli\n$\\mathrm{CH_3NH_2 + HCl \\rightleftharpoons CH_3NH_3^{+}Cl^{-}}$"
+    },
+    {
+     "id": "oc-ami-12",
+     "front": "Proč jsou alifatické aminy silnější zásady než amoniak?",
+     "back": "Kladný indukční efekt (+I) alkylů zvyšuje elektronovou hustotu na N"
+    },
+    {
+     "id": "oc-ami-13",
+     "front": "Proč jsou aromatické aminy slabší zásady?",
+     "back": "Volný pár N je v konjugaci s aromatickým jádrem (+M)"
+    },
+    {
+     "id": "oc-ami-14",
+     "front": "Nitrosace primárního aromatického aminu",
+     "back": "Reakce s $\\mathrm{NaNO_2}$ v kyselém prostředí → diazoniová sůl"
+    },
+    {
+     "id": "oc-ami-15",
+     "front": "Elektrofilní částice při nitrosaci",
+     "back": "Nitrosylový kation $\\mathrm{NO^{+}}$"
+    },
+    {
+     "id": "oc-ami-17",
+     "front": "Jak anilin poškozuje organismus?",
+     "back": "Mění hemoglobin ($\\mathrm{Fe^{II}}$) na methemoglobin ($\\mathrm{Fe^{III}}$), který nepřenáší kyslík; cyanosa"
+    },
+    {
+     "id": "oc-hyd-01",
+     "front": "Organické deriváty hydrazinu",
+     "back": "Vzniknou náhradou 1 až 4 H v $\\mathrm{H_2N{-}NH_2}$ uhlovodíkovými zbytky"
+    },
+    {
+     "id": "oc-hyd-03",
+     "front": "Co je hydrazobenzen a jak vzniká?",
+     "back": "1,2-difenylhydrazin; redukce nitrobenzenu Zn v NaOH"
+    },
+    {
+     "id": "oc-hyd-04",
+     "front": "Benzidinový přesmyk",
+     "back": "Hydrazobenzen v kyselém prostředí → benzidin"
+    },
+    {
+     "id": "oc-hyd-05",
+     "front": "Hydrazin + aldehyd nebo keton",
+     "back": "Hydrazon + voda (adičně-eliminační reakce)"
+    },
+    {
+     "id": "oc-hyd-08",
+     "front": "Bambergerův přesmyk",
+     "back": "N-fenylhydroxylamin v kyselém prostředí → 4-aminofenol"
+    },
+    {
+     "id": "oc-hyd-09",
+     "front": "Hydroxylamin + aldehyd nebo keton",
+     "back": "Oxim + voda"
+    },
+    {
+     "id": "oc-hyd-10",
+     "front": "Beckmannův přesmyk",
+     "back": "Oxim v kyselém prostředí → amid"
+    },
+    {
+     "id": "oc-hyd-11",
+     "front": "Význam Beckmannova přesmyku cyklohexanonoximu",
+     "back": "Vzniká ε-kaprolaktam pro výrobu Silonu"
+    },
+    {
+     "id": "oc-dia-01",
+     "front": "Aromatická diazoniová sůl: obecný vzorec",
+     "back": "$\\mathrm{Ar{-}N{\\equiv}N^{+}\\,X^{-}}$"
+    },
+    {
+     "id": "oc-dia-02",
+     "front": "Azosloučeniny: obecný vzorec",
+     "back": "R–N=N–R′"
+    },
+    {
+     "id": "oc-dia-03",
+     "front": "Proč jsou aromatické diazoniové soli stálejší než alifatické?",
+     "back": "Kladný náboj je delokalizován aromatickým jádrem"
+    },
+    {
+     "id": "oc-dia-04",
+     "front": "Příprava benzendiazonium-chloridu",
+     "back": "Anilin + $\\mathrm{NaNO_2}$ + HCl"
+    },
+    {
+     "id": "oc-dia-05",
+     "front": "Kopulační reakce",
+     "back": "Diazoniová sůl + aromatický amin (kyselé prostředí) nebo fenol (zásadité) → azosloučenina"
+    },
+    {
+     "id": "oc-dia-07",
+     "front": "Rozklad diazoniových solí vodou",
+     "back": "Uvolní se $\\mathrm{N_2}$; z alifatických vznikají alkoholy, z aromatických fenoly"
+    },
+    {
+     "id": "oc-dia-08",
+     "front": "Proč jsou azosloučeniny barevné a jaké mají vlastnosti?",
+     "back": "Barvu způsobuje azoskupina (žlutá až červená); pevné, ve vodě nerozpustné látky"
+    }
+   ]
+  }
+ ]
+}

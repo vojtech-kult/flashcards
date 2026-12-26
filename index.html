@@ -47,7 +47,7 @@
     color-scheme: dark;
   }
 
-  /* Barevné motivy předmětů: podbarvují pozadí, plochy, linky i karty.
+/* Barevné motivy předmětů: podbarvují pozadí, plochy, linky i karty.
      Nový motiv: přidej trojici bloků (světlý a dva tmavé) a jeho název napiš do "theme" u předmětu. */
   :root[data-accent="blue"] {
     --bg: #e8edfc; --surface: #ffffff; --line: #cbd5f6; --muted: #55607a;
@@ -56,6 +56,10 @@
   :root[data-accent="purple"] {
     --bg: #f1e8fc; --surface: #ffffff; --line: #ddcaf5; --muted: #665578;
     --accent: #7a35c9; --accent-soft: #d8c3f4; --solid: #7a35c9;
+  }
+  :root[data-accent="yellow"] {
+    --bg: #fcf4d4; --surface: #ffffff; --line: #efdf9c; --muted: #7a6a3a;
+    --accent: #9a6400; --accent-soft: #f5dd7a; --solid: #a86f00;
   }
   @media (prefers-color-scheme: dark) {
     :root[data-accent="blue"]:not([data-theme="light"]) {
@@ -66,6 +70,10 @@
     --bg: #1b0d30; --surface: #2a1749; --line: #4b2f7a; --muted: #bba8d4;
     --accent: #c29bff; --accent-soft: #5a3892; --solid: #7f3bcf;
     }
+    :root[data-accent="yellow"]:not([data-theme="light"]) {
+    --bg: #2a2208; --surface: #3a300d; --line: #6b5a1c; --muted: #d4c590;
+    --accent: #ffd84d; --accent-soft: #7a6418; --solid: #a67c00;
+    }
   }
   :root[data-accent="blue"][data-theme="dark"] {
     --bg: #0d1330; --surface: #172049; --line: #2e3c7a; --muted: #a3acd0;
@@ -74,6 +82,10 @@
   :root[data-accent="purple"][data-theme="dark"] {
     --bg: #1b0d30; --surface: #2a1749; --line: #4b2f7a; --muted: #bba8d4;
     --accent: #c29bff; --accent-soft: #5a3892; --solid: #7f3bcf;
+  }
+  :root[data-accent="yellow"][data-theme="dark"] {
+    --bg: #2a2208; --surface: #3a300d; --line: #6b5a1c; --muted: #d4c590;
+    --accent: #ffd84d; --accent-soft: #7a6418; --solid: #a67c00;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -119,6 +131,7 @@
   /* Výběr předmětu: celá dlaždice v barvě předmětu */
   .set[data-accent="blue"] { --subject: #2b4fd6; }
   .set[data-accent="purple"] { --subject: #7a35c9; }
+  .set[data-accent="yellow"] { --subject: #e6c240; }
   .set[data-accent] { background: var(--subject); border-color: var(--subject); color: #fff; }
   .set[data-accent] .set-desc { color: rgba(255, 255, 255, .88); }
   .set[data-accent] .set-main:active { background: rgba(0, 0, 0, .15); }
@@ -374,6 +387,16 @@
         sk: 'Deliteľnosť, kongruencie, Euklidov algoritmus, Fermat, Euler, RSA, kvadratické zvyšky'
       },
       files: { cs: 'cards-tc.json', sk: 'cards-tc-sk.json' }
+    },
+    {
+      id: 'organicka-chemie',
+      theme: 'yellow',
+      title: { cs: 'Organická chemie', sk: 'Organická chémia' },
+      description: {
+        cs: 'Hlavní skupiny a reakce',
+        sk: 'Hlavné skupiny a reakcie'
+      },
+      files: { cs: 'cards-oc-new.json', sk: 'cards-oc-new-sk.json' }
     }
   ];
   // =======================================================
